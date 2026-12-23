@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>圣诞快乐 🎄</title>
+  <meta name="description" content="扫开这棵树，收下一份圣诞祝福。">
+  <meta name="theme-color" content="#0b1a2e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230e4a34'/><path d='M32 8l9 15h-5l7 12h-6l8 13H25l8-13h-6l7-12h-5z' fill='%23ffc65c'/></svg>">
+  <style>
+    :root {
+      --ink: #eaf4ff;
+      --ink-dim: #c3d7ea;
+      --gold: #ffc65c;
+      --red: #e03b3b;
+      --green: #2e8b62;
+      --sans: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 0%, #1d4266 0%, #0d2138 45%, #06101c 100%);
+    }
+    .wrap {
+      position: relative; z-index: 1;
+      min-height: 100dvh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px 18px calc(28px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .halo {
+      width: 300px; height: 300px; margin-bottom: -60px;
+      display: grid; place-items: center;
+    }
+    .halo svg { animation: bob 4.5s ease-in-out infinite; }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .title {
+      font-family: var(--serif);
+      font-size: clamp(34px, 9vw, 56px);
+      font-weight: 800;
+      letter-spacing: .16em;
+      margin: 4px 0 10px;
+      color: #fff;
+      text-shadow: 0 4px 0 rgba(224, 162, 31, .55), 0 0 38px rgba(255, 198, 92, .55);
+      animation: subtle 6s ease-in-out infinite;
+    }
+    @keyframes subtle {
+      0%, 100% { opacity: 2; }
+      50% { opacity: .94; }
+    }
+    .sub {
+      font-size: clamp(14px, 3.6vw, 16px);
+      color: var(--ink-dim);
+      letter-spacing: .16em;
+      margin-bottom: 26px;
+    }
+    .card {
+      width: min(92vw, 480px);
+      padding: 26px 24px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .04));
+      border: 1px solid rgba(255, 255, 255, .16);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .22);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .card h2 {
+      font-family: var(--serif);
+      font-size: clamp(20px, 5vw, 26px);
+      margin: 0 0 14px;
+      letter-spacing: .08em;
+    }
+    .card h2::before { content: "🎄 "; }
+    .card h2::after { content: " 🎄"; }
+    .wish {
+      font-size: clamp(15px, 4vw, 18px);
+      line-height: 2;
+      color: #f2f8ff;
+      font-weight: 500;
+      word-break: break-word;
+    }
+    .signoff {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--ink-dim);
+      letter-spacing: .12em;
+    }
+    .deco {
+      position: fixed; pointer-events: none; z-index: 0;
+      font-size: 26px; opacity: .5; filter: drop-shadow(0 0 10px rgba(255, 198, 92, .4));
+      animation: float 7s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-16px) rotate(4deg); }
+    }
+    .snow {
+      position: fixed; top: -14px; z-index: 0; color: #fff;
+      pointer-events: none; opacity: .86;
+      animation: fall linear infinite;
+      will-change: transform;
+    }
+    @keyframes fall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+      100% { transform: translate3d(var(--drift, 30px), 112vh, 0) rotate(360deg); }
+    }
+    .back {
+      position: fixed; top: 16px; left: 16px; z-index: 5;
+      padding: 9px 16px; border-radius: 999px;
+      font-size: 13px; color: var(--ink); text-decoration: none;
+      background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .back:hover { background: rgba(255, 255, 255, .16); }
+    @media (prefers-reduced-motion: reduce) {
+      .halo svg, .title, .deco, .snow { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← 回到圣诞树</a>
+  <div class="wrap">
+    <div class="halo">
+      <svg viewBox="0 0 200 200" width="240" height="240" aria-hidden="true">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#ffd97a" stop-opacity=".85"/>
+            <stop offset="60%" stop-color="#ffb937" stop-opacity=".25"/>
+            <stop offset="100%" stop-color="#ffb937" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="92" fill="url(#glow)"/>
+        <g>
+          <rect x="90" y="150" width="20" height="26" rx="4" fill="#7a4a22"/>
+          <path d="M100 34 L150 88 L125 88 L168 140 L132 140 L180 168 L20 168 L68 140 L32 140 L75 88 L50 88 Z" fill="#1f7a4d"/>
+          <path d="M100 34 L150 88 L125 88 L168 140 L132 140 L180 168 L100 168 L100 34 Z" fill="#17623d" opacity=".7"/>
+          <path d="M100 34 L120 60 L100 52 L80 60 Z" fill="#2e9a63"/>
+          <circle cx="88" cy="96" r="6" fill="#ff5a5a"/><circle cx="120" cy="104" r="5" fill="#ffd166"/>
+          <circle cx="92" cy="132" r="6" fill="#ffd166"/><circle cx="130" cy="128" r="5" fill="#6cc8ff"/>
+          <circle cx="70" cy="140" r="4" fill="#ff8fb0"/>
+          <path d="M100 30 l4 8 9 1 -6.5 6.2 1.5 8.8 -8 -4.2 -8 4.2 1.5 -8.8 L87 39 l9 -1 z" fill="#ffc65c"/>
+        </g>
+      </svg>
+    </div>
+    <h1 class="title">圣诞快乐</h1>
+    <p class="sub">Merry Christmas · 一份送给你的祝福</p>
+    <div class="card">
+      <h2 id="wishTitle">圣诞快乐</h2>
+      <p class="wish" id="wishText">愿你的每个愿望都像雪花一样，轻轻落在手心。</p>
+      <div class="signoff" id="signoff">—— 来自那棵会发光的圣诞树</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var hash = location.hash || '';
+      var m = /(?:^|[#&?])w=([^&]*)/.exec(hash) || /(?:[?&])w=([^&]*)/.exec(location.search);
+      if (m) {
+        try {
+          var txt = decodeURIComponent(m[1]);
+          txt = txt.replace(/\+/g, ' ');
+          if (txt) document.getElementById('wishText').textContent = txt;
+        } catch (e) {}
+      }
+      var sign = /(?:[#&?])s=([^&]*)/.exec(hash) || /(?:[?&])s=([^&]*)/.exec(location.search);
+      if (sign) {
+        try {
+          var who = decodeURIComponent(sign[1]);
+          if (who) document.getElementById('signoff').textContent = '—— 来自 ' + who + ' 的圣诞树';
+        } catch (e) {}
+      }
+      // 雪花
+      var flakes = ['❄', '❅', '❆', '•', '·'];
+      var n = 42;
+      for (var i = 0; i < n; i++) {
+        var s = document.createElement('span');
+        s.className = 'snow';
+        s.textContent = flakes[i % flakes.length];
+        s.style.left = ((i * 61.7) % 100) + 'vw';
+        s.style.fontSize = (10 + (i % 5) * 5) + 'px';
+        s.style.animationDuration = (7 + (i % 8) * 1.6) + 's';
+        s.style.animationDelay = '-' + ((i * 0.77) % 9) + 's';
+        s.style.setProperty('--drift', ((i % 2 ? 1 : -1) * (20 + (i % 4) * 14)) + 'px');
+        document.body.appendChild(s);
+      }
+      // 四周装饰
+      var emoji = ['🎁', '⭐', '🔔', '🍬', '🎉', '✨', '🎄', '🦌'];
+      var pos = [
+        [4, 10], [92, 12], [6, 78], [92, 76], [18, 4], [80, 4], [12, 40], [88, 44]
+      ];
+      for (var j = 0; j < pos.length; j++) {
+        var d = document.createElement('span');
+        d.className = 'deco';
+        d.textContent = emoji[j % emoji.length];
+        d.style.left = pos[j][0] + 'vw';
+        d.style.top = pos[j][1] + 'vh';
+        d.style.animationDelay = (j * 0.8) + 's';
+        d.style.fontSize = (20 + (j % 3) * 8) + 'px';
+        document.body.appendChild(d);
+      }
+    })();
+  </script>
+</body>
+</html>
