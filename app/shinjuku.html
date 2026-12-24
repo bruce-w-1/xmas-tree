@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>新宿决战 · 纯音频自动播放</title>
+  <meta name="theme-color" content="#070b14">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 35%, #19233a 0%, #0a1120 45%, #04070d 100%);
+      color: #eaf4ff;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    .wrap {
+      width: min(92vw, 520px);
+      text-align: center;
+      padding: 28px 22px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(12, 20, 34, .64);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .disc {
+      width: 170px; height: 170px; margin: 0 auto 22px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #232c3e 0 22%, #0d1321 23% 100%),
+        conic-gradient(from 0deg, #141c2c, #26314a, #141c2c, #26314a, #141c2c);
+      border: 1px solid rgba(255, 255, 255, .12);
+      box-shadow: 0 0 44px rgba(122, 169, 255, .18);
+      animation: spin 14s linear infinite;
+      position: relative;
+    }
+    .disc::after {
+      content: "";
+      position: absolute; inset: 43%;
+      border-radius: 50%;
+      background: #e8b34d;
+      box-shadow: 0 0 18px rgba(255, 200, 92, .55);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: .08em; }
+    p { margin: 0 0 18px; color: #a9bdd6; font-size: 13px; line-height: 1.6; }
+    .controls { display: flex; justify-content: center; gap: 10px; align-items: center; margin: 16px 0 8px; }
+    button {
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .06);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button.primary { background: linear-gradient(180deg, #89b8ff, #4a7fe0); color: #061225; border: 0; font-weight: 700; }
+    .status { margin-top: 10px; color: #8fa8c4; font-size: 12px; }
+    audio { width: 100%; margin-top: 12px; }
+    a.back { position: fixed; left: 16px; top: 16px; color: #b8cce3; text-decoration: none; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← 回到圣诞树</a>
+  <main class="wrap">
+    <div class="disc" id="disc"></div>
+    <h1>新宿决战</h1>
+    <p>Last Christmas · 打开后自动播放</p>
+    <div class="controls">
+      <button type="button" class="primary" id="playBtn">▶ 播放</button>
+      <button type="button" id="muteBtn">🔊</button>
+    </div>
+    <div class="status" id="status">等待播放…</div>
+    <audio id="audio" preload="auto" loop src="assets/shinjuku.mp4"></audio>
+  </main>
+  <script>
+    (function () {
+      var audio = document.getElementById('audio');
+      var playBtn = document.getElementById('playBtn');
+      var muteBtn = document.getElementById('muteBtn');
+      var status = document.getElementById('status');
+      var disc = document.getElementById('disc');
+      var started = false;
+
+      function setPlaying(on) {
+        playBtn.textContent = on ? '⏸ 暂停' : '▶ 播放';
+        status.textContent = on ? '正在播放：新宿决战 · Last Christmas' : '点击播放继续';
+        disc.style.animationPlayState = on ? 'running' : 'paused';
+      }
+
+      function tryAutoPlay() {
+        if (started) return;
+        audio.play().then(function () {
+          started = true;
+          setPlaying(true);
+        }).catch(function () {
+          setPlaying(false);
+        });
+      }
+
+      playBtn.addEventListener('click', function () {
+        if (audio.paused) {
+          audio.play().then(function () { started = true; setPlaying(true); }).catch(function () {});
+        } else {
+          audio.pause();
+          setPlaying(false);
+        }
+      });
+      muteBtn.addEventListener('click', function () {
+        audio.muted = !audio.muted;
+        muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+      });
+      audio.addEventListener('ended', function () { started = false; setPlaying(false); });
+
+      // 现代浏览器通常会在无交互时拦截自动播放；先尝试一次，被拦就等第一次触摸/点击
+      setTimeout(tryAutoPlay, 200);
+      document.addEventListener('pointerdown', function () { tryAutoPlay(); }, { once: true });
+      document.addEventListener('keydown', function () { tryAutoPlay(); }, { once: true });
+    })();
+  </script>
+</body>
+</html>
